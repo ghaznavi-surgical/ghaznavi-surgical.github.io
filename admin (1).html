@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghaznavi Admin</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{--ink:#0d2b45;--blue:#10527a;--red:#b4233c;--bg:#f5f9fb;--card:#fff;--line:#d5e3ea}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.2;text-wrap:balance;margin:0 0 .6em}
+.w{max-width:1060px;margin:auto;padding-inline:20px}
+.draft{background:#ffe9a8;color:#4a3500;text-align:center;padding:6px 16px;font-size:14px}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+header .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding-block:14px}
+.logo{font:700 20px Sora,sans-serif}.logo small{display:block;font:600 13px "Source Sans 3",sans-serif;color:var(--red)}
+nav{display:flex;flex-wrap:wrap;gap:20px}nav a{color:var(--ink);text-decoration:none;font-weight:600}
+.hero{background:var(--ink);color:#fff;padding-block:72px}
+.hero h1{font-size:clamp(32px,6vw,54px);max-width:16ch}.hero p{max-width:52ch;color:#cfe3ee}
+.btn{display:inline-block;background:var(--red);color:#fff;padding:12px 22px;border-radius:6px;font-weight:600;text-decoration:none;margin:8px 8px 0 0}
+.btn.alt{background:transparent;border:1px solid #cfe3ee}
+section{padding-block:56px}h2{font-size:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+article{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--blue);padding:22px;border-radius:6px}
+article ul{margin:0;padding-left:18px}
+ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;padding-left:20px}
+.band{background:var(--card);border-block:1px solid var(--line)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 24px}dt{font-weight:600}dd{margin:0;overflow-wrap:anywhere}
+footer{background:var(--ink);color:#cfe3ee;padding-block:28px;font-size:15px}
+a:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{font:600 15px "Source Sans 3",sans-serif;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip.on{background:var(--blue);color:#fff}
+#products .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+#products article{display:flex;flex-direction:column;padding:12px;border:1px solid var(--line);border-radius:12px}
+#products h3{font-size:16px;flex:1}#products small{color:var(--red);font-weight:600}
+#products .btn{text-align:center;margin:0;padding:8px}
+.ph{aspect-ratio:4/3;border-radius:8px;background:#e3f0f5;color:var(--blue);display:grid;place-items:center;font:700 44px Sora,sans-serif;margin-bottom:8px}
+#up{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:20px;max-width:460px}
+#up label{display:grid;gap:4px;font-weight:600}#up input,#up select,#up textarea{font:inherit;width:100%;padding:9px;border:1px solid var(--line);border-radius:8px}
+#up .btn{border:0;cursor:pointer}#open{border:0;cursor:pointer;font:600 16px "Source Sans 3",sans-serif}
+#products img{width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:8px;background:#e3f0f5}
+#products article p{margin:0 0 8px;font-size:14px}#products article{overflow-wrap:anywhere}
+.del{border:0;background:none;color:var(--red);cursor:pointer;margin-top:6px;font:inherit}
+</style></head><body>
+<header><div class="w"><div class="logo">Ghaznavi<small>Diagnostics and Surgical</small></div>
+<nav><a href="#products">Products</a><a href="#visit">How to order</a><a href="#contact">Contact</a></nav></div></header>
+<main>
+<div class="hero"><div class="w"><h1>Wholesale surgical supplies for clinics, hospitals and medical stores</h1>
+<p>Ghaznavi Diagnostics and Surgical (SMC-Pvt) Ltd. Send us your item list on WhatsApp and ask for wholesale rates.</p>
+<a class="btn" data-wa href="#contact">Get rates on WhatsApp</a><a class="btn alt" href="#products">See products</a></div></div>
+<section id="products"><div class="w"><a href="#top">&larr; Home</a><h2>Our products</h2><p><button class="btn" id="open" type="button">Upload product</button> <button class="btn" id="export" type="button" style="border:0;cursor:pointer;background:var(--blue)">Save products file</button></p>
+<form id="up" hidden><label>Photo<input id="photo" type="file" accept="image/*" required></label>
+<label>Name<input id="pname" required maxlength="80"></label><label>Price (Rs)<input id="price" type="number" min="0" step="any" required></label>
+<label>Category<select id="pcat"><option>Disposables</option><option>Dressings and sutures</option><option>Instruments</option><option>Devices and diagnostics</option></select></label><label>Details<textarea id="details" maxlength="300"></textarea></label>
+<button class="btn">Upload</button><small>Upload ke baad "Save products file" dabayein.</small></form>
+<div class="chips"><button class="chip on" data-f="">All</button><button class="chip" data-f="Disposables">Disposables</button><button class="chip" data-f="Dressings and sutures">Dressings and sutures</button><button class="chip" data-f="Instruments">Instruments</button><button class="chip" data-f="Devices and diagnostics">Devices and diagnostics</button></div><div class="grid"></div></div></section>
+<section id="visit" class="band"><div class="w"><h2>How to order</h2><ol>
+<li><strong>Send your list</strong><br>Message us the items, sizes and quantities you need.</li>
+<li><strong>Confirm the rate</strong><br>We reply with availability and wholesale prices.</li>
+<li><strong>Receive your order</strong><br>Arrange pickup or delivery with us.</li></ol></div></section>
+<section id="contact"><div class="w"><h2>Contact us</h2><dl>
+<dt>Phone</dt><dd id="phone"></dd><dt>Address</dt><dd>DHQ Hospital Road, Highway Officers Colony, Civil Lines, Gujranwala 52250<br><a href="https://www.google.com/maps/search/?api=1&query=Ghaznavi+Diagnostics+and+Surgical+Gujranwala&query_place_id=ChIJhfb5SDQpHzkR2NM95UEKhKg" target="_blank" rel="noopener">Open in Google Maps</a></dd><dt>Timings</dt><dd id="hours"></dd></dl>
+<a class="btn" data-wa href="#contact">WhatsApp</a><a class="btn" id="review" href="#contact" style="background:var(--blue)">Review us on Google</a></div></section>
+</main>
+<footer><div class="w">Ghaznavi Diagnostics and Surgical (SMC-Pvt) Ltd.</div></footer>
+<script>
+// YAHAN APNI DETAILS LIKHEIN
+const INFO={
+  phone:"0325 5000456",
+  whatsapp:"923255000456",
+  hours:"9:30 AM to 10:00 PM",
+  reviewLink:"https://g.page/r/CdjTPeVBCoSoEBM/review"
+};
+for(const k of ["phone","hours"])document.getElementById(k).textContent=INFO[k];
+function link(a,url){a.href=url;a.target="_blank";a.rel="noopener"}
+if(INFO.whatsapp)document.querySelectorAll("[data-wa]").forEach(a=>link(a,"https://wa.me/"+INFO.whatsapp));
+if(INFO.reviewLink)link(document.getElementById("review"),INFO.reviewLink);
+function view(){
+  const p=location.hash==="#products";
+  document.querySelectorAll("main>*").forEach(e=>e.hidden=(e.id==="products")!==p);
+  const t=!p&&location.hash&&document.getElementById(location.hash.slice(1));
+  if(t)t.scrollIntoView();else scrollTo(0,0);
+}
+addEventListener("hashchange",view);view();
+const $=id=>document.getElementById(id), grid=document.querySelector("#products .grid");
+let items=[],filter="";
+let draft=null;try{draft=JSON.parse(localStorage.getItem("gz_items"))}catch{}
+if(draft)items=draft;else fetch("products.json",{cache:"no-store"}).then(r=>r.ok?r.json():[]).then(d=>{if(!items.length){items=d;draw()}}).catch(()=>{});
+function keep(){try{localStorage.setItem("gz_items",JSON.stringify(items));return true}catch{return false}}
+function el(tag,text,parent){const e=document.createElement(tag);if(text)e.textContent=text;parent.append(e);return e}
+function draw(){
+  grid.textContent="";
+  const list=items.filter(p=>!filter||p.cat===filter);
+  for(const p of list){
+    const a=el("article","",grid),im=el("img","",a);im.src=p.img;im.alt=p.name;
+    el("small",p.cat,a);el("h3",p.name,a);el("strong","Rs "+Number(p.price).toLocaleString("en-PK"),a);el("p",p.details,a);
+    const b=el("a","Ask rate",a);b.className="btn";
+    if(INFO.whatsapp)link(b,"https://wa.me/"+INFO.whatsapp+"?text="+encodeURIComponent("Assalam o alaikum, mujhe yeh chahiye: "+p.name));
+    const d=el("button","Delete",a);d.className="del";
+    d.onclick=()=>{if(d.textContent==="Delete"){d.textContent="Tap again to delete";return}items=items.filter(x=>x!==p);keep();draw()};
+  }
+  if(!list.length)el("p","No products yet.",grid);
+}
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
+  filter=c.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===c));draw();
+});
+$("open").onclick=()=>$("up").hidden=!$("up").hidden;
+function shrink(file){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,700/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.7))};i.onerror=no;i.src=URL.createObjectURL(file)})}
+$("up").onsubmit=async e=>{
+  e.preventDefault();
+  let img;try{img=await shrink($("photo").files[0])}catch{$("photo").value="";return}
+  items.push({img,name:$("pname").value,price:$("price").value,cat:$("pcat").value,details:$("details").value});
+  const saved=keep();draw();$("up").reset();$("up").hidden=true;
+  if(!saved)$("open").insertAdjacentText("afterend"," Save nahi hua, page band karne par product chala jayega.");
+};
+draw();
+$("export").onclick=()=>{const l=document.createElement("a");l.href=URL.createObjectURL(new Blob([JSON.stringify(items)],{type:"application/json"}));l.download="products.json";l.click()};
+if(!location.hash)location.hash="products";
+</script></body></html>
