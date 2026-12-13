@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghaznavi Diagnostics and Surgical</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{--ink:#0d2b45;--blue:#10527a;--red:#b4233c;--bg:#f5f9fb;--card:#fff;--line:#d5e3ea}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.2;text-wrap:balance;margin:0 0 .6em}
+.w{max-width:1060px;margin:auto;padding-inline:20px}
+.draft{background:#ffe9a8;color:#4a3500;text-align:center;padding:6px 16px;font-size:14px}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .w{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding-block:14px}
+.logo{font:700 20px Sora,sans-serif}.logo small{display:block;font:600 13px "Source Sans 3",sans-serif;color:var(--red)}
+nav{display:flex;flex-wrap:wrap;gap:20px}nav a{color:var(--ink);text-decoration:none;font-weight:600}
+.hero{background:linear-gradient(135deg,#0d2b45 40%,#10627a);color:#fff;padding-block:72px}
+.hero h1{font-size:clamp(32px,6vw,54px);max-width:16ch}.hero p{max-width:52ch;color:#cfe3ee}
+.btn{display:inline-block;background:var(--red);color:#fff;padding:12px 22px;border-radius:6px;font-weight:600;text-decoration:none;margin:8px 8px 0 0}
+.btn.alt{background:transparent;border:1px solid #cfe3ee}
+section{padding-block:56px}h2{font-size:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+article{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--blue);padding:22px;border-radius:6px}
+article ul{margin:0;padding-left:18px}
+ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;padding-left:20px}
+.band{background:var(--card);border-block:1px solid var(--line)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 24px}dt{font-weight:600}dd{margin:0;overflow-wrap:anywhere}
+footer{background:var(--ink);color:#cfe3ee;padding-block:28px;font-size:15px}
+a:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{font:600 15px "Source Sans 3",sans-serif;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip.on{background:var(--blue);color:#fff}
+#products .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+#products article{display:flex;flex-direction:column;padding:12px;border:1px solid var(--line);border-radius:12px}
+#products h3{font-size:16px;flex:1}#products small{color:var(--red);font-weight:600}
+#products .btn{text-align:center;margin:0;padding:8px}
+.ph{aspect-ratio:4/3;border-radius:8px;background:#e3f0f5;color:var(--blue);display:grid;place-items:center;font:700 44px Sora,sans-serif;margin-bottom:8px}
+#up{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:20px;max-width:460px}
+#up label{display:grid;gap:4px;font-weight:600}#up input,#up select,#up textarea{font:inherit;width:100%;padding:9px;border:1px solid var(--line);border-radius:8px}
+#up .btn{border:0;cursor:pointer}#open{border:0;cursor:pointer;font:600 16px "Source Sans 3",sans-serif}
+#products img{width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:8px;background:#e3f0f5}
+#products article p{margin:0 0 8px;font-size:14px}#products article{overflow-wrap:anywhere}
+.del{border:0;background:none;color:var(--red);cursor:pointer;margin-top:6px;font:inherit}
+.btn{border:0;cursor:pointer;font:600 16px "Source Sans 3",sans-serif}
+.btn.alt{border:1px solid #cfe3ee}
+#products article,#pay article{box-shadow:0 4px 14px #0d2b4512}
+#cart .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px;max-width:560px}
+#cart form{display:grid;gap:10px}#cart label{display:grid;gap:4px;font-weight:600}
+#cart input,#cart select,#cart textarea,#key{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.row button{font:700 18px sans-serif;width:36px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.fab{position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 6px 18px #0005}
+footer{padding-bottom:90px}
+.price{font:700 17px Sora,sans-serif;color:var(--blue);background:#e3f0f5;border:1px dashed var(--blue);border-radius:8px;padding:8px 10px;margin:4px 0 8px;cursor:pointer;text-align:left}
+dialog{border:0;border-radius:14px;padding:0;max-width:420px;width:calc(100% - 32px);color:var(--ink)}
+dialog::backdrop{background:#0d2b4580}
+.pd{padding:20px;display:grid;gap:12px;position:relative}.pd h3{margin:0;padding-right:30px}.pd .btn{margin:0;text-align:center}
+.x{position:absolute;right:12px;top:10px;border:0;background:none;font:400 28px sans-serif;cursor:pointer;color:var(--ink)}
+.opt{display:grid;gap:8px}.opt .on{outline:3px solid #f0a500}
+.acc{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0;overflow-wrap:anywhere}
+.acc button{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:4px 10px;cursor:pointer;font:inherit;font-size:14px}
+</style></head><body>
+<header><div class="w"><div class="logo">Ghaznavi<small>Diagnostics and Surgical</small></div>
+<nav><a href="#products">Products</a><a href="#visit">How to order</a><a href="#contact">Contact</a><a href="#cart">Cart (<span id="count">0</span>)</a></nav></div></header>
+<main>
+<div class="hero"><div class="w"><h1>Wholesale surgical supplies for clinics, hospitals and medical stores</h1>
+<p>Ghaznavi Diagnostics and Surgical (SMC-Pvt) Ltd. Send us your item list on WhatsApp and ask for wholesale rates.</p>
+<a class="btn" data-wa href="#contact">Get rates on WhatsApp</a><a class="btn alt" href="#products">See products</a></div></div>
+<section id="products"><div class="w"><a href="#top">&larr; Home</a><h2>Our products</h2><div class="chips"><button class="chip on" data-f="">All</button><button class="chip" data-f="Disposables">Disposables</button><button class="chip" data-f="Dressings and sutures">Dressings and sutures</button><button class="chip" data-f="Instruments">Instruments</button><button class="chip" data-f="Devices and diagnostics">Devices and diagnostics</button></div><div class="grid"></div></div></section>
+<section id="visit" class="band"><div class="w"><h2>How to order</h2><ol>
+<li><strong>Send your list</strong><br>Message us the items, sizes and quantities you need.</li>
+<li><strong>Confirm the rate</strong><br>We reply with availability and wholesale prices.</li>
+<li><strong>Receive your order</strong><br>Arrange pickup or delivery with us.</li></ol></div></section>
+<section id="pay"><div class="w"><h2>Payment</h2><div class="grid">
+<article><h3>Cash on delivery</h3>Pay when you receive your order.</article>
+<article><h3>Online payment</h3><span id="paytext">Easypaisa, JazzCash or bank transfer. We send the account details on WhatsApp.</span></article></div></div></section>
+<section id="contact"><div class="w"><h2>Contact us</h2><dl>
+<dt>Phone</dt><dd id="phone"></dd><dt>Address</dt><dd>DHQ Hospital Road, Highway Officers Colony, Civil Lines, Gujranwala 52250<br><a href="https://www.google.com/maps/search/?api=1&query=Ghaznavi+Diagnostics+and+Surgical+Gujranwala&query_place_id=ChIJhfb5SDQpHzkR2NM95UEKhKg" target="_blank" rel="noopener">Open in Google Maps</a></dd><dt>Timings</dt><dd id="hours"></dd></dl>
+<a class="btn" data-wa href="#contact">WhatsApp</a><a class="btn" id="review" href="#contact" style="background:var(--blue)">Review us on Google</a></div></section>
+<section id="cart"><div class="w"><a href="#products">&larr; Products</a><h2>Your cart</h2><div class="box" id="lines"></div>
+<form id="order" class="box"><label>Name<input name="name" required maxlength="80"></label><label>Phone<input name="phone" type="tel" required maxlength="20"></label>
+<label>Delivery address<textarea name="address" required maxlength="300"></textarea></label>
+<label>Payment<select name="pay"><option>Cash on delivery</option><option>Online payment</option></select></label>
+<button class="btn">Send order on WhatsApp</button><small>Your order is placed only after you press send in WhatsApp. We confirm the total and delivery charges there.</small></form></div></section>
+</main><a class="btn fab" id="fab" href="#cart" hidden></a>
+<dialog id="payd"><div class="pd"><button type="button" class="x" id="pdx" aria-label="Close">&times;</button>
+<h3 id="pdn"></h3><strong id="pdp"></strong>
+<div class="opt"><button type="button" class="btn" data-m="Cash on delivery">Cash on delivery</button><button type="button" class="btn" data-m="Online payment" style="background:var(--blue)">Online payment</button></div>
+<div id="pdinfo"></div><button type="button" class="btn" id="pdgo" hidden>Add to cart and continue</button></div></dialog>
+<footer><div class="w">Ghaznavi Diagnostics and Surgical (SMC-Pvt) Ltd.</div></footer>
+<script>
+// YAHAN APNI DETAILS LIKHEIN
+const INFO={
+  phone:"0325 5000456",
+  whatsapp:"923255000456",
+  hours:"9:30 AM to 10:00 PM",
+  easypaisa:"",   // number aur account ka naam
+  jazzcash:"",
+  acct:[["Bank","HBL"],["Account title","Ghaznavi Diagn"],["Account number","23707000617303"],["IBAN","PK52HABB0023707000617303"],["Branch","Shaheenabad"]],
+  bank:"HBL, Ghaznavi Diagn, Account 23707000617303, IBAN PK52HABB0023707000617303, Shaheenabad Branch",
+  reviewLink:"https://g.page/r/CdjTPeVBCoSoEBM/review"
+};
+for(const k of ["phone","hours"])document.getElementById(k).textContent=INFO[k];
+function link(a,url){a.href=url;a.target="_blank";a.rel="noopener"}
+if(INFO.whatsapp)document.querySelectorAll("[data-wa]").forEach(a=>link(a,"https://wa.me/"+INFO.whatsapp));
+if(INFO.reviewLink)link(document.getElementById("review"),INFO.reviewLink);
+function view(){
+  const h=location.hash, page=h==="#products"?"products":h==="#cart"?"cart":"";
+  document.querySelectorAll("main>*").forEach(e=>e.hidden=page?e.id!==page:(e.id==="products"||e.id==="cart"));
+  const t=!page&&h&&document.getElementById(h.slice(1));
+  if(t)t.scrollIntoView();else scrollTo(0,0);
+}
+addEventListener("hashchange",view);view();
+const pid=p=>p.id||p.name+"|"+p.price, rs=n=>"Rs "+Number(n).toLocaleString("en-PK");
+const $=id=>document.getElementById(id), grid=document.querySelector("#products .grid");
+let items=[],filter="";
+function el(tag,text,parent){const e=document.createElement(tag);if(text)e.textContent=text;parent.append(e);return e}
+function draw(){
+  grid.textContent="";
+  const list=items.filter(p=>!filter||p.cat===filter);
+  for(const p of list){
+    const a=el("article","",grid),im=el("img","",a);im.src=p.img;im.alt=p.name;
+    el("small",p.cat,a);el("h3",p.name,a);el("p",p.details,a);
+    const b=el("button",rs(p.price)+" · Order online",a);b.className="btn";b.type="button";b.onclick=()=>openPay(p);
+  }
+  if(!list.length)el("p","No products yet.",grid);
+}
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
+  filter=c.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===c));draw();
+});
+draw();
+let cart=[];try{cart=JSON.parse(localStorage.getItem("gz_cart"))||[]}catch{}
+const qty=id=>cart.find(x=>x.id===id)?.qty||0;
+function setQty(id,n){const x=cart.find(y=>y.id===id);if(x)x.qty=n;else cart.push({id,qty:n});cart=cart.filter(y=>y.qty>0);try{localStorage.setItem("gz_cart",JSON.stringify(cart))}catch{}drawCart()}
+const picked=()=>cart.map(c=>({p:items.find(p=>pid(p)===c.id),qty:c.qty,id:c.id})).filter(l=>l.p);
+const sum=l=>l.reduce((a,x)=>a+x.qty*x.p.price,0);
+function drawCart(){
+  const l=picked(),box=$("lines");box.textContent="";
+  for(const x of l){
+    const r=el("div","",box);r.className="row";el("span",x.p.name+" · "+rs(x.p.price),r);
+    const s=el("span","",r);
+    const m=el("button","−",s);m.type="button";m.onclick=()=>setQty(x.id,x.qty-1);
+    el("b"," "+x.qty+" ",s);
+    const n=el("button","+",s);n.type="button";n.onclick=()=>setQty(x.id,x.qty+1);
+  }
+  if(l.length)el("h3","Total: "+rs(sum(l)),box);else el("p","Your cart is empty.",box);
+  $("order").hidden=!l.length;
+  $("count").textContent=l.reduce((a,x)=>a+x.qty,0);
+  $("fab").hidden=!l.length||location.hash==="#cart";$("fab").textContent="View cart · "+rs(sum(l));
+}
+addEventListener("hashchange",drawCart);
+const nums=[INFO.easypaisa&&"Easypaisa: "+INFO.easypaisa,INFO.jazzcash&&"JazzCash: "+INFO.jazzcash,INFO.bank&&"Bank: "+INFO.bank].filter(Boolean);
+if(nums.length)$("paytext").textContent=nums.join(" · ")+". After paying, send the screenshot on WhatsApp.";
+$("order").onsubmit=e=>{
+  e.preventDefault();const v=e.target.elements,l=picked();
+  const msg=["New order","Name: "+v.name.value,"Phone: "+v.phone.value,"Address: "+v.address.value,...l.map(x=>x.qty+" x "+x.p.name+" ("+rs(x.p.price)+")"),"Total: "+rs(sum(l)),"Payment: "+v.pay.value].join("\n");
+  location.href="https://wa.me/"+INFO.whatsapp+"?text="+encodeURIComponent(msg);
+};
+let cur=null,how="";
+function openPay(p){cur=p;how="";$("pdn").textContent=p.name;$("pdp").textContent=rs(p.price);$("pdinfo").textContent="";$("pdgo").hidden=true;
+  document.querySelectorAll("#payd [data-m]").forEach(b=>b.classList.remove("on"));$("payd").showModal()}
+document.querySelectorAll("#payd [data-m]").forEach(b=>b.onclick=()=>{
+  how=b.dataset.m;document.querySelectorAll("#payd [data-m]").forEach(x=>x.classList.toggle("on",x===b));
+  const i=$("pdinfo");i.textContent="";
+  if(how==="Cash on delivery"){el("p","Pay in cash when you receive your order. We confirm delivery charges on WhatsApp.",i)}
+  else{
+    const rows=[...INFO.acct];if(INFO.easypaisa)rows.push(["Easypaisa",INFO.easypaisa]);if(INFO.jazzcash)rows.push(["JazzCash",INFO.jazzcash]);
+    for(const [k,v] of rows){const r=el("div","",i);r.className="acc";el("span",k+": "+v,r);const c=el("button","Copy",r);c.type="button";
+      c.onclick=async()=>{try{await navigator.clipboard.writeText(v);c.textContent="Copied"}catch{c.textContent=v}}}
+    el("p","After paying, send the screenshot on WhatsApp.",i);
+  }
+  $("pdgo").hidden=false;
+});
+$("pdgo").onclick=()=>{setQty(pid(cur),qty(pid(cur))+1);$("order").elements.pay.value=how;$("payd").close();location.hash="#cart"};
+$("pdx").onclick=()=>$("payd").close();
+$("payd").onclick=e=>{if(e.target===$("payd"))$("payd").close()};
+drawCart();
+fetch("products.json",{cache:"no-store"}).then(r=>r.ok?r.json():[]).then(d=>{items=d;draw();drawCart()}).catch(()=>{});
+</script></body></html>
